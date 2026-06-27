@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcualtor</title>
+</head>
+<body>
+    <h1>Calculator</h1>
+
+    <input type="number" id="a" placeholder="Num 1">
+
+    <select id="op">
+        <option value="add">+</option>
+        <option value="subtract">-</option>
+        <option value="multiply">*</option>
+        <option value="divide">/</option>
+    </select>
+
+    <input type="number" id="b" placeholder="Num 2">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <h2 id="result"></h2>
+
+    <script>
+        function calculate(){
+            const a = document.getElementById("a").value
+            const b = document.getElementById("b").value
+            const op = document.getElementById("op").value
+
+            fetch(`http://localhost:3000/${op}?a=${a}&b=${b}`)
+            .then(res => res.json())
+            .then(data =>{
+
+                if(data.error){
+                    document.getElementById("result").innerText = data.error
+                }else{
+                    document.getElementById("result").innerText = 
+                    "Result = " + data.result
+}
+                
+        })
+    }
+        
+           
+    </script>
+
+</body>
+</html>
